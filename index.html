@@ -27,6 +27,8 @@
   .resumo p{font-size:17px}
   .aviso{margin-top:20px;background:var(--acento);color:#fff;border-radius:16px;padding:16px 18px;font-size:16px}
   .aviso strong{font-weight:800}
+  .lofi-box{margin-top:14px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.3);border-radius:16px;padding:16px 18px;font-size:16px}
+  .lofi-box b{color:#f3c4a6}
   .legenda-uso{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;font-size:15px}
   .legenda-uso span{background:rgba(255,255,255,.1);border-radius:999px;padding:7px 14px}
   .legenda-uso .m{color:#f3c4a6;font-weight:700}
@@ -56,27 +58,36 @@
   .chip.dia-chip{background:var(--ardosia)}
   .chip.fmt{background:var(--branco);color:var(--texto);border:1.5px solid #c9d2d3}
   .chip.fmt.video{background:var(--acento-claro);border-color:var(--acento);color:#8a3f1c}
+  .chip.lofi{background:#fff4d6;color:#5c4300;border:1.5px solid #e2b33c}
+  .chip.prod{background:var(--nevoa);color:var(--ardosia)}
 
-  .phone{position:relative;aspect-ratio:9/16;border-radius:var(--raio);display:flex;flex-direction:column;padding:14px 16px 20px;color:#fff;box-shadow:0 18px 40px -18px rgba(21,48,61,.55)}
+  .phone{position:relative;aspect-ratio:9/16;border-radius:var(--raio);display:flex;flex-direction:column;padding:14px 16px 20px;color:#fff;box-shadow:0 18px 40px -18px rgba(21,48,61,.55);isolation:isolate}
   .phone.card{background:linear-gradient(160deg,#1c3d4c,var(--petroleo) 60%)}
   .phone.foto{background:linear-gradient(170deg,#4d5c62,#2a363d 70%)}
   .phone.video{background:linear-gradient(175deg,#2b3a42,#111b20 80%)}
+  .phone.img{background-color:#1a1a1a;background-size:cover;background-position:center}
+  .phone.img::before{content:"";position:absolute;inset:0;border-radius:var(--raio);background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);z-index:-1}
   .barras{display:flex;gap:4px}
   .barras i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
   .barras i.on{background:#fff}
-  .conta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:700}
-  .avatar{width:34px;height:34px;border-radius:50%;background:var(--acento);display:grid;place-items:center;font-size:13px;font-weight:800;border:2px solid #fff}
-  .conta small{font-weight:400;opacity:.7;font-size:14px}
+  .conta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--acento);display:grid;place-items:center;font-size:13px;font-weight:800;border:2px solid #fff;text-shadow:none}
+  .conta small{font-weight:400;opacity:.8;font-size:14px}
   .midia{margin:14px 0 0;border:1.5px dashed rgba(255,255,255,.45);border-radius:14px;padding:12px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.14)}
   .phone.video .midia{padding:22px 12px}
   .midia .play{display:inline-block;width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-right:8px;vertical-align:-2px}
   .texto{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 2px;font-size:18px;line-height:1.45;font-weight:600}
+  .phone.img .texto{justify-content:flex-end;padding-bottom:16px}
   .phone.video .texto{font-weight:500;font-size:17px}
-  .phone.video .texto .fala-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f3c4a6;font-weight:800}
+  .fala-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f3c4a6;font-weight:800}
+  /* texto estilo Instagram (fundo escuro atrás da letra) nos stories lo-fi com foto */
+  .phone.img.lofi .texto p span.ig{background:rgba(0,0,0,.62);padding:3px 8px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.75}
+  .phone.img.prod .texto p{text-shadow:0 1px 8px rgba(0,0,0,.7)}
   .m{color:#f3a77e;background:rgba(201,106,60,.18);border-radius:6px;padding:1px 5px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .phone.img .m{background:rgba(201,106,60,.85);color:#fff}
 
   /* stickers */
-  .sticker{align-self:center;width:88%;background:#fff;color:var(--texto);border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+  .sticker{align-self:center;width:88%;background:#fff;color:var(--texto);border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6);text-shadow:none}
   .sticker .q{font-size:15px;margin-bottom:10px;line-height:1.3}
   .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .opcoes span{background:var(--nevoa);border-radius:10px;padding:10px 6px;font-size:15px}
@@ -84,7 +95,6 @@
   .caixa{background:var(--nevoa);border-radius:10px;padding:12px;color:var(--suave);font-weight:500;font-size:15px}
   .sticker.share{background:var(--acento);color:#fff}
   .sticker.follow{background:var(--acento);color:#fff;font-size:17px}
-  .sticker.reply{background:#fff}
   .sticker.reply b{color:var(--acento)}
   .slider{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--nevoa),var(--acento));position:relative;margin:8px 10px 4px}
   .slider::after{content:"😴";position:absolute;right:18%;top:-14px;font-size:24px}
@@ -93,9 +103,12 @@
   .meta dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
   .meta dt{font-weight:800;color:var(--petroleo);font-size:14px;text-transform:uppercase;letter-spacing:.05em;padding-top:1px}
   .tag{display:inline-block;background:var(--acento-claro);color:#8a3f1c;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+  .gravacao{margin-top:12px;background:#f3f6f6;border-left:4px solid var(--acento);border-radius:8px;padding:10px 12px;font-size:15px}
   .revisar{margin-top:12px;background:#fff4d6;border:1.5px solid #e2b33c;color:#5c4300;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700}
-  .copiar{margin-top:12px;width:100%;min-height:46px;border:1.5px solid var(--petroleo);background:transparent;color:var(--petroleo);border-radius:12px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
-  .copiar:active{background:var(--nevoa)}
+  .acoes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:1.5px solid var(--petroleo);background:transparent;color:var(--petroleo);border-radius:12px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+  .btn.cheio{background:var(--petroleo);color:#fff}
+  .btn:active{opacity:.8}
 
   .folga-box{background:var(--nevoa);border-radius:16px;padding:22px;text-align:center;color:var(--suave);font-size:17px;max-width:440px;margin:0 auto}
 
@@ -107,7 +120,7 @@
   .bloco ul{padding-left:0;list-style:none;display:grid;gap:10px}
   .bloco li{padding-left:32px;position:relative}
   .bloco li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:6px;border:2px solid var(--petroleo)}
-  .bloco.inbox li::before{content:"→";border:none;color:var(--acento);font-weight:800;top:0}
+  .bloco.inbox li::before,.bloco.dicas li::before{content:"→";border:none;color:var(--acento);font-weight:800;top:0}
   .assinatura{margin-top:14px;background:var(--nevoa);border-radius:12px;padding:12px 14px;font-weight:700}
   .rodape-final{text-align:center;color:var(--suave);font-size:14px;margin-top:28px}
 
@@ -120,6 +133,7 @@
     .phone .texto{font-size:17px}
     .rodape-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     .rodape-grid .bloco{margin-top:0}
+    .rodape-grid .bloco.dicas{grid-column:1 / -1}
   }
   @media (max-width:420px){
     .mapa{gap:5px}
@@ -135,13 +149,14 @@
     <div class="eyebrow">Programação de Stories · Semana 01</div>
     <h1>"É só da idade": o homem cansado que acha normal</h1>
     <div class="resumo">
-      <div><b>Dor-âncora</b><p>Cansaço todo dia, sem disposição, e a explicação de sempre: "é a idade". Homem de 30 a 45 que minimiza.</p></div>
-      <div><b>Resposta (tese)</b><p>Cansaço que não passa tem causa. Antes de culpar a idade ou correr atrás de testosterona, olhar sono, peso e estresse. A saúde do homem não cabe num único órgão.</p></div>
+      <div><b>Dor-âncora</b><p>O executivo de 30 a 45 que vive de reunião, voo cedo e e-mail até meia-noite, acorda moído e diz que é a idade.</p></div>
+      <div><b>Resposta (tese)</b><p>Cansaço que não passa tem causa, e quase sempre começa no sono, no estresse e na rotina. A saúde do homem não cabe num único órgão.</p></div>
       <div><b>Objetivo</b><p>Crescer audiência: seguir, interagir e, principalmente, compartilhar (esposa → marido, amigo → amigo).</p></div>
     </div>
-    <div class="aviso"><strong>Atenção, Dr. Diego:</strong> os textos são MOLDE, não roteiro pra decorar. Refaça com as suas palavras, principalmente onde aparece <span class="m">[...]</span>. Este material só sinaliza pontos sensíveis (🔎). A aprovação final de conformidade CFM é sua.</div>
+    <div class="lofi-box"><b>Mais lo-fi, menos aula.</b> A maior parte da semana é bastidor e vida real: celular na mão, sem tripé, sem luz montada, texto curto, humor seco. A parte clínica aparece só na virada da terça, e falada como conversa. Público classe A: os cenários são os dele (apartamento, voo, reunião, vinho da sexta), sem ostentação.</div>
+    <div class="aviso"><strong>Atenção, Dr. Diego:</strong> os textos são MOLDE. Refaça com as suas palavras, principalmente onde aparece <span class="m">[...]</span>. As imagens foram geradas por IA, sem nenhuma pessoa identificável. Se você tiver uma foto real parecida, use a sua: lo-fi de verdade sempre ganha. Os pontos sensíveis estão marcados com 🔎, e a aprovação final de CFM é sua.</div>
     <div class="legenda-uso">
-      <span>📷 Foto</span><span>🔤 Card (fundo + texto)</span><span>🎥 Vídeo (Dr. falando)</span><span><span class="m">[...]</span> = sua vivência real</span><span>🔎 = revisar com o Dr.</span>
+      <span>🤳 Lo-fi</span><span>✨ Produzido</span><span>📷 Foto</span><span>🔤 Card</span><span>🎥 Vídeo</span><span><span class="m">[...]</span> = sua vivência real</span><span>🔎 = revisar com o Dr.</span>
     </div>
   </div>
 </header>
@@ -152,12 +167,22 @@
 
   <footer>
     <div class="rodape-grid">
+      <div class="bloco dicas">
+        <h3>Como gravar lo-fi sem parecer desleixado</h3>
+        <ul>
+          <li>Celular na mão, câmera frontal, na altura dos olhos. Sem tripé, sem ring light, sem microfone de lapela aparecendo.</li>
+          <li>Grava onde você já tá: no consultório entre um paciente e outro, no carro parado, no fim do dia. Nunca com paciente no fundo.</li>
+          <li>Uma tomada só, quinze a trinta segundos. Se travou, ri e segue. Errinho humaniza.</li>
+          <li>Fala como fala no consultório. Sem decorar o molde: lê uma vez e fala do seu jeito.</li>
+          <li>Texto na tela: o próprio texto do Instagram, curto, em uma ou duas linhas. Nada de arte pronta nos lo-fi.</li>
+        </ul>
+      </div>
       <div class="bloco inbox">
         <h3>Inbox: o que fazer com quem respondeu</h3>
         <ul>
           <li>Quem votou "isso sou eu", respondeu "sou eu" ou mandou caixinha é contato quente. Responda um por um, em conversa de gente, sem copiar e colar a mesma mensagem.</li>
           <li>Comece pela pessoa, não pela consulta: "Há quanto tempo tá assim?", "Como tá o sono?". Escute antes de explicar.</li>
-          <li>Esposa ou mãe que escreveu falando dele: agradeça, acolha, e sugira que ela mande o story pra ele. Sem falar do caso dele sem ele.</li>
+          <li>Esposa que escreveu falando dele: agradeça, acolha, e sugira que ela mande o story pra ele. Sem falar do caso dele sem ele.</li>
           <li>Nada de diagnóstico, conduta ou dose pelo direct. Se a conversa pedir avaliação e a pessoa quiser marcar, aí sim mande o contato: <span class="m">[PREENCHER: WhatsApp ou link da agenda]</span>.</li>
           <li>Foco desta fase é relacionamento. Ninguém sai do direct sentindo que foi vendido.</li>
         </ul>
@@ -170,6 +195,7 @@
           <li>Sem paciente real identificável, sem antes e depois, sem marca, medicamento ou equipamento.</li>
           <li>Crítica ao hype da testosterona sem transformar a abordagem do Dr. no novo milagre.</li>
           <li>Caso da semana contado sem nada que identifique o paciente.</li>
+          <li>Imagens geradas não mostram paciente nem fingem ser caso real.</li>
           <li>Stories marcados com 🔎 revisados pelo Dr. antes de subir.</li>
           <li>Identificação na bio e na legenda de posts:
             <div class="assinatura">Dr. Diego Oliveira · Urologista · CRM 45888 / RQE 32990</div>
@@ -178,92 +204,92 @@
         </ul>
       </div>
     </div>
-    <p class="rodape-final">Semana 01 · Dor: cansaço / "é só da idade" · 12 stories · 3 vídeos · Domingo de folga</p>
+    <p class="rodape-final">Semana 01 · Dor: cansaço / "é só da idade" · 12 stories (9 lo-fi) · 3 vídeos · 8 imagens · Domingo de folga</p>
   </footer>
 </main>
 
 <script>
 const SEMANA = [
   { dia:"SEG", nome:"Segunda", tipo:"presenca",
-    nota:"Aquece o tema da semana sem aula. Só uma pergunta.",
+    nota:"Bastidor puro. Uma foto e uma pergunta, nada de aula.",
     stories:[
-      { fmt:"foto", midia:"foto de contexto: café no consultório antes de abrir",
-        texto:["Segunda, sete e meia. Primeiro café do dia.","Ó, pergunta rápida: você acordou descansado hoje?"],
-        sticker:{t:"poll", q:"Como você acordou?", a:"Inteiro", b:"Atropelado"},
-        objetivo:"Puxar a dor da semana de leve e medir quantos se reconhecem.", disp:"Enquete", cta:"Interação" }
+      { fmt:"foto", estilo:"lofi", img:"img/seg-cafe.jpg",
+        texto:["7h20. Primeiro café antes do primeiro paciente.","E você, dormiu ou só desmaiou?"],
+        sticker:{t:"poll", q:"Essa noite você...", a:"Dormiu", b:"Desmaiou"},
+        objetivo:"Puxar a dor da semana de leve, com humor, e mostrar a rotina dele.", disp:"Enquete", cta:"Interação" }
     ]},
   { dia:"TER", nome:"Terça", tipo:"ancora",
-    nota:"Sequência-âncora: 7 stories seguidos no mesmo dia. Interação em quase todos, 1 story de compartilhamento, fecho com seguir.",
+    nota:"Sequência-âncora: 7 stories seguidos no mesmo dia. Mistura lo-fi e produzido, interação em quase todos, 1 story de compartilhamento, fecho com seguir.",
     stories:[
-      { fmt:"card", midia:"card de texto sobre foto de sofá/sala",
-        texto:["Sexta, oito e meia da noite. Ele senta no sofá.","Nove horas já tá dormindo de boca aberta, com o controle na mão.","E jura que é normal: \"é a idade, pô\"."],
+      { fmt:"foto", estilo:"prod", img:"img/ter-sofa.jpg",
+        texto:["Onze da noite. Notebook no colo, taça do lado.","\"Só vou responder mais um e-mail.\""],
         sticker:{t:"poll", q:"Te lembra alguém?", a:"Isso sou eu", b:"Tenho um em casa"},
         objetivo:"Identificação imediata. Fala com o homem e com a esposa ao mesmo tempo.", disp:"Enquete (duplo leitor)", cta:"Interação" },
-      { fmt:"card", midia:"card de texto",
-        texto:["Cansaço todo santo dia não é frescura.","E também não é só a idade. Quarenta anos não é data de validade.","Quando o corpo pede arrego todo dia, quase sempre tem um motivo. E dá pra ir atrás dele."],
-        sticker:{t:"box", q:"Desde quando você tá se sentindo assim?"},
-        objetivo:"Validar quem se reconheceu e tirar a culpa da \"idade\".", disp:"Caixinha de perguntas", cta:"Interação" },
-      { fmt:"video", midia:"Dr. Diego falando — vídeo",
-        texto:["Olha, deixa eu te contar o que eu mais vejo no consultório.","O cara chega achando que o problema é testosterona. Aí a gente vai conversar e ele tá dormindo cinco horas, roncando, acordando três vezes de noite.","Isso tem nome: fragmentação do sono. É o sono picotado, que não deixa o corpo recuperar.","E sono picotado bagunça o eixo hormonal, que é a conversa entre o cérebro e os seus hormônios.","[caso da semana: o que você percebeu num paciente, sem nada que identifique ele]"],
-        sticker:{t:"poll", q:"Você ronca?", a:"Não", b:"Dizem que sim"},
-        objetivo:"A virada: o Dr. entra com a tese e dois termos clínicos traduzidos.", disp:"Vídeo + enquete", cta:"Interação", termos:"fragmentação do sono · eixo hormonal" },
-      { fmt:"video", midia:"Dr. Diego falando — vídeo",
-        texto:["Quando um homem chega cansado assim, eu não começo pelo hormônio.","Eu pergunto do sono, do peso, do estresse, da rotina. Meço a circunferência abdominal, porque a barriga costuma contar mais que a balança.","E quando faz sentido pedir exame, olho a testosterona total e a livre, que é a parte que o corpo consegue usar de fato.","[como você conduz essa investigação, nas suas palavras]"],
-        sticker:{t:"reply", q:"Responde <b>\"sou eu\"</b> que eu te conto o que costumo perguntar primeiro."},
-        objetivo:"Mostrar como ele enxerga o homem por inteiro, sem prometer nada.", disp:"Vídeo + resposta por mensagem", cta:"Responde \"sou eu\"", revisar:"Fala de conduta e de exame de testosterona. Confirmar com o Dr. o que ele quer dizer aqui.", termos:"circunferência abdominal · testosterona total × livre" },
-      { fmt:"card", midia:"card de texto, fundo liso",
-        texto:["Tem um homem na sua vida que vive cansado e jura que é da idade?","Marido, pai, irmão. Ou aquele amigo do futebol que cochila no carro antes do jogo.","Manda esse story pra ele. Sem sermão. Só manda."],
+      { fmt:"foto", estilo:"lofi", img:"img/ter-aviao.jpg",
+        texto:["Aí dorme meia-noite, voo às seis, reunião o dia inteiro.","E na sexta jura que o cansaço é da idade.","Cara, quarenta anos não é prazo de validade."],
+        sticker:{t:"box", q:"Qual sua desculpa favorita pro cansaço?"},
+        objetivo:"Validar com humor e tirar a culpa da \"idade\". A caixinha rende conteúdo pra quinta.", disp:"Caixinha de perguntas", cta:"Interação" },
+      { fmt:"video", estilo:"lofi", midia:"Dr. Diego gravando no celular, no consultório",
+        texto:["Ó, gravando rapidinho entre um paciente e outro.","Sabe o que eu mais escuto aqui? \"Doutor, acho que é testosterona.\"","Aí a gente conversa e o cara tá dormindo cinco horas, ronca, acorda três vezes de noite.","Esse sono picotado a gente chama de fragmentação do sono. E ele derruba o resto todo, hormônio inclusive.","[o caso da semana, em uma frase, sem nada que identifique o paciente]"],
+        gravacao:"Câmera frontal, na mão, porta do consultório fechada. Uma tomada, sem corte.",
+        sticker:{t:"poll", q:"Você ronca?", a:"Não", b:"Minha mulher diz que sim"},
+        objetivo:"A virada: o Dr. entra com a tese, falando como conversa.", disp:"Vídeo + enquete", cta:"Interação", termos:"fragmentação do sono" },
+      { fmt:"foto", estilo:"lofi", img:"img/ter-relogio.jpg",
+        texto:["Pergunta séria, mas responde rápido:","quanto seu relógio disse que você dormiu essa noite?"],
+        sticker:{t:"quiz", q:"Essa noite eu dormi...", a:"Mais de 7h", b:"Menos de 6h"},
+        objetivo:"Fazer ele olhar pro próprio dado de sono sem aula nenhuma.", disp:"Quiz", cta:"Interação" },
+      { fmt:"foto", estilo:"prod", img:"img/ter-escritorio.jpg",
+        texto:["Esposa, se a luz do escritório ainda tá acesa a uma da manhã aí na sua casa:","manda esse story pra ele. Sem sermão. Só manda."],
         sticker:{t:"share", q:"✈️ Enviar pra ele"},
         objetivo:"Story de crescimento: é ele que leva o perfil pra gente nova.", disp:"Compartilhar (nomeia a pessoa)", cta:"Compartilhar" },
-      { fmt:"card", midia:"card mito × verdade",
-        texto:["Mito: \"tá cansado? toma testosterona que resolve.\"","Verdade: em muito homem com sono ruim e cortisol lá em cima, que é o hormônio do estresse, a testosterona cai como consequência.","Repor sem achar a causa é mexer no efeito e deixar a causa lá.","[se quiser: o que você vê em quem chegou já usando por conta própria]"],
+      { fmt:"card", estilo:"prod",
+        texto:["Mito: \"cansado? é testosterona baixa, um gel resolve.\"","O que eu vejo no dia a dia: a conta quase sempre começa no sono, no estresse e na barriga.","Repor sem saber a causa é tapar o sol com a peneira.","[se quiser: o que você vê em quem chegou já usando por conta própria]"],
         sticker:{t:"quiz", q:"Testosterona resolve cansaço?", a:"Sempre", b:"Depende da causa"},
-        objetivo:"Desmontar o hype das redes sem virar o novo milagre.", disp:"Quiz", cta:"Interação", revisar:"Tema testosterona e reposição. Revisar a frase da verdade com o Dr.", termos:"cortisol" },
-      { fmt:"video", midia:"Dr. Diego falando — vídeo",
-        texto:["Então ó: se você tá acordando cansado todo dia, não aceita o \"é da idade\" de primeira.","Começa olhando pro seu sono.","[uma coisa prática que você costuma sugerir pro sono]","Me segue aqui, eu sou o Dr. Diego Oliveira, especialista em saúde do adolescente e do homem."],
+        objetivo:"Desmontar o hype das redes sem virar o novo milagre.", disp:"Quiz", cta:"Interação", revisar:"Tema testosterona e reposição. Revisar com o Dr. a frase do meio." },
+      { fmt:"video", estilo:"lofi", midia:"Dr. Diego gravando no celular, fim do dia",
+        texto:["Fim do dia aqui.","Então ó: se você tá acordando cansado todo dia, não aceita o \"é da idade\" de primeira.","Começa olhando pro seu sono.","[uma coisa simples que você costuma sugerir pro sono]","Me segue aqui, eu sou o Dr. Diego Oliveira, especialista em saúde do adolescente e do homem."],
+        gravacao:"Selfie saindo do consultório ou no carro parado. Luz natural do fim da tarde.",
         sticker:{t:"follow", q:"+ Seguir @drdiegooliveira"},
         objetivo:"Fechar a sequência e converter em seguidor.", disp:"Vídeo + figurinha de menção/seguir", cta:"Seguir" }
     ]},
   { dia:"QUA", nome:"Quarta", tipo:"presenca",
-    nota:"Repost do resultado da enquete de terça. Sem tema novo.",
+    nota:"Lo-fi rápido falando do resultado da enquete de terça.",
     stories:[
-      { fmt:"foto", midia:"print do resultado da enquete de ontem",
-        texto:["[X]% de vocês votaram \"isso sou eu\" ontem.","Pois é, cara. Tô respondendo o direct aos poucos."],
+      { fmt:"video", estilo:"lofi", midia:"Dr. Diego gravando no celular, andando ou no carro parado",
+        texto:["Ontem [X] por cento de vocês votaram \"isso sou eu\".","Pois é. Tô respondendo o direct aos poucos, viu? Paciência comigo."],
+        gravacao:"Quinze segundos, sem roteiro. Pode mostrar o print da enquete logo antes.",
         sticker:{t:"box", q:"Manda sua dúvida sobre cansaço"},
-        objetivo:"Mostrar que ele leu e respondeu. Gerar perguntas pra quinta.", disp:"Caixinha", cta:"Interação" }
+        objetivo:"Mostrar que ele leu e respondeu. Gerar perguntas.", disp:"Vídeo + caixinha", cta:"Interação" }
     ]},
   { dia:"QUI", nome:"Quinta", tipo:"presenca",
-    nota:"Uma dúvida da caixinha, anonimizada.",
+    nota:"Bastidor da vida dele. Exemplo, sem sermão.",
     stories:[
-      { fmt:"card", midia:"card com a pergunta da caixinha (sem nome)",
-        texto:["Chegou na caixinha: \"durmo oito horas e acordo moído. Como assim?\"","Oito horas na cama nem sempre são oito horas de sono bom.","Ronco alto com umas paradas na respiração pode ser apneia obstrutiva do sono: a garganta fecha durante a noite e o sono vai sendo interrompido.","Quem dorme do lado costuma perceber antes dele. [sua resposta curta, do seu jeito]"],
-        sticker:{t:"poll", q:"Já te falaram que você para de respirar dormindo?", a:"Já", b:"Nunca"},
-        objetivo:"Responder dúvida real e apresentar a apneia pra quem dorme do lado.", disp:"Enquete", cta:"Interação", termos:"apneia obstrutiva do sono" }
+      { fmt:"foto", estilo:"lofi", img:"img/qui-tenis.jpg",
+        texto:["Último paciente atendido. Agora é treino.","Não pra virar atleta. Pra dormir melhor de noite."],
+        sticker:{t:"poll", q:"Treinou essa semana?", a:"Sim", b:"Ainda não"},
+        objetivo:"Mostrar que ele vive o que fala. Humaniza.", disp:"Enquete", cta:"Interação" }
     ]},
   { dia:"SEX", nome:"Sexta", tipo:"presenca",
-    nota:"Humor seco, sem aula.",
+    nota:"Humor seco, nada de aula.",
     stories:[
-      { fmt:"foto", midia:"foto de contexto: sofá e controle remoto",
-        texto:["Sexta à noite. O plano: \"hoje vou ver um filme\".","A realidade: dormiu na abertura."],
+      { fmt:"foto", estilo:"lofi", img:"img/sex-tv.jpg",
+        texto:["Sexta à noite. O plano: \"hoje eu vejo um filme inteiro\".","A realidade: dormiu na abertura."],
         sticker:{t:"slider", q:"Quanto isso é você?"},
         objetivo:"Rir junto. Manter presença leve e lembrar do tema.", disp:"Barra de emoji", cta:"Interação" }
     ]},
   { dia:"SÁB", nome:"Sábado", tipo:"presenca",
-    nota:"Indicação de hábito, uma só.",
+    nota:"Um hábito só, dito de leve.",
     stories:[
-      { fmt:"card", midia:"card de texto",
-        texto:["Uma coisa pro fim de semana.","Tenta deitar e levantar perto do horário de sempre. Dormir até meio-dia no sábado bagunça o relógio e a segunda chega pior.","Parece pouco. Pra muita gente ajuda."],
+      { fmt:"foto", estilo:"lofi", img:"img/sab-varanda.jpg",
+        texto:["Sábado sem despertador é bom demais.","Só tenta não passar muito do horário de sempre. Dormir até meio-dia bagunça o relógio e a segunda chega pior."],
         sticker:{t:"reply", q:"Responde <b>\"topo\"</b> se vai testar"},
         objetivo:"Dar algo prático, sem prometer resultado.", disp:"Resposta por mensagem", cta:"Responde \"topo\"" }
     ]},
   { dia:"DOM", nome:"Domingo", tipo:"folga", nota:"Folga. Sem story programado.", stories:[] }
 ];
 
-const FMT = {
-  foto:{icon:"📷", nome:"Foto"},
-  card:{icon:"🔤", nome:"Card"},
-  video:{icon:"🎥", nome:"Vídeo"}
-};
+const FMT = { foto:{icon:"📷", nome:"Foto"}, card:{icon:"🔤", nome:"Card"}, video:{icon:"🎥", nome:"Vídeo"} };
+const ESTILO = { lofi:{c:"lofi", t:"🤳 Lo-fi"}, prod:{c:"prod", t:"✨ Produzido"} };
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const molde = s => esc(s).replace(/\[([^\]]+)\]/g,'<span class="m">[$1]</span>');
@@ -313,30 +339,40 @@ SEMANA.forEach(d => {
   html += `<div class="tira ${d.stories.length>1?"multi":"unico"}">`;
   d.stories.forEach((s,i) => {
     n++; lista.push(s);
-    const f = FMT[s.fmt];
+    const f = FMT[s.fmt], e = ESTILO[s.estilo];
     const total = d.stories.length;
     const barras = Array.from({length:total},(_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");
     const play = s.fmt==="video" ? '<span class="play"></span>' : "";
     const fala = s.fmt==="video" ? '<div class="fala-label">Fala (molde)</div>' : "";
+    const cls = `phone ${s.fmt} ${s.estilo}${s.img?" img":""}`;
+    const bg = s.img ? ` style="background-image:url('${s.img}')"` : "";
+    const midia = s.img ? "" : (s.fmt==="video" ? `<div class="midia">${play}[ ${esc(s.midia)} ]</div>` : "");
+    const ig = s.img && s.estilo==="lofi";
+    const textos = s.texto.map(t => ig ? `<p><span class="ig">${molde(t)}</span></p>` : `<p>${molde(t)}</p>`).join("");
+    const nomeArq = s.img ? s.img.split("/").pop() : "";
     html += `
     <article class="story">
-      <div class="chips"><span class="chip">STORY ${n}</span><span class="chip dia-chip">${d.dia}</span><span class="chip fmt ${s.fmt}">${f.icon} ${f.nome}</span></div>
-      <div class="phone ${s.fmt}">
+      <div class="chips"><span class="chip">STORY ${n}</span><span class="chip dia-chip">${d.dia}</span><span class="chip fmt ${s.fmt}">${f.icon} ${f.nome}</span><span class="chip ${e.c}">${e.t}</span></div>
+      <div class="${cls}"${bg} role="img" aria-label="Simulação do story ${n}">
         <div class="barras">${barras}</div>
         <div class="conta"><span class="avatar">DO</span>drdiegooliveira <small>· agora</small></div>
-        <div class="midia">${play}[ ${esc(s.midia)} ]</div>
-        <div class="texto">${fala}${s.texto.map(t=>`<p>${molde(t)}</p>`).join("")}</div>
+        ${midia}
+        <div class="texto">${fala}${textos}</div>
         ${sticker(s.sticker)}
       </div>
       <div class="meta">
         <dl>
           <dt>Objetivo</dt><dd>${esc(s.objetivo)}</dd>
           <dt>Recurso</dt><dd>${esc(s.disp)}</dd>
-          ${s.termos ? `<dt>Termos</dt><dd>${esc(s.termos)}</dd>` : ""}
+          ${s.termos ? `<dt>Termo</dt><dd>${esc(s.termos)}</dd>` : ""}
           <dt>CTA</dt><dd><span class="tag">${esc(s.cta)}</span></dd>
         </dl>
+        ${s.gravacao ? `<div class="gravacao"><b>Como gravar:</b> ${esc(s.gravacao)}</div>` : ""}
         ${s.revisar ? `<div class="revisar">🔎 REVISAR COM O DR. · ${esc(s.revisar)}</div>` : ""}
-        <button class="copiar" data-i="${lista.length-1}">Copiar texto deste story</button>
+        <div class="acoes">
+          ${s.img ? `<a class="btn cheio" href="${s.img}" download="story-${String(n).padStart(2,"0")}-${nomeArq}">Baixar imagem</a>` : ""}
+          <button class="btn copiar" data-i="${lista.length-1}">Copiar texto deste story</button>
+        </div>
       </div>
     </article>`;
   });
