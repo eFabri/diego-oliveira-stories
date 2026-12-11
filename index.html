@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Stories · Semana 01 · Dr. Diego Oliveira</title>
+<style>
+  :root{
+    --petroleo:#15303d; --ardosia:#243038; --acento:#c96a3c; --acento-claro:#f6e3d8;
+    --areia:#f2efe9; --nevoa:#e3e8e8; --texto:#16242b; --suave:#5a6a71; --branco:#fff;
+    --raio:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--areia);color:var(--texto);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:64px}
+  a{color:var(--acento)}
+  .wrap{width:min(92%,1180px);margin:0 auto}
+
+  /* ---------- topo ---------- */
+  header.topo{background:var(--petroleo);color:var(--areia);padding:40px 0 32px}
+  .eyebrow{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#e9b597;font-weight:700}
+  h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:10px 0 22px;font-weight:800;letter-spacing:-.01em}
+  .resumo{display:grid;gap:14px;grid-template-columns:1fr}
+  .resumo div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
+  .resumo b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#e9b597;margin-bottom:4px}
+  .resumo p{font-size:17px}
+  .aviso{margin-top:20px;background:var(--acento);color:#fff;border-radius:16px;padding:16px 18px;font-size:16px}
+  .aviso strong{font-weight:800}
+  .legenda-uso{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;font-size:15px}
+  .legenda-uso span{background:rgba(255,255,255,.1);border-radius:999px;padding:7px 14px}
+  .legenda-uso .m{color:#f3c4a6;font-weight:700}
+
+  /* ---------- mapa da semana ---------- */
+  .mapa{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:28px 0 8px}
+  .mapa a{display:block;text-decoration:none;text-align:center;background:var(--nevoa);color:var(--texto);border-radius:14px;padding:10px 4px;font-size:14px;font-weight:700}
+  .mapa a small{display:block;font-weight:500;font-size:12px;color:var(--suave)}
+  .mapa a.ancora{background:var(--acento);color:#fff}
+  .mapa a.ancora small{color:#fde7da}
+  .mapa a.folga{opacity:.55}
+
+  /* ---------- dias ---------- */
+  section.dia{margin-top:44px}
+  .dia-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--petroleo);padding-bottom:10px;margin-bottom:22px}
+  .dia-cab h2{font-size:28px;font-weight:800;color:var(--petroleo)}
+  .tipo{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:6px 14px;background:var(--nevoa);color:var(--ardosia)}
+  .tipo.ancora{background:var(--acento);color:#fff}
+  .dia-cab p{width:100%;color:var(--suave);font-size:16px}
+
+  .tira{display:flex;flex-direction:column;gap:44px}
+
+  /* ---------- story ---------- */
+  .story{width:100%;max-width:440px;margin:0 auto}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+  .chip{font-size:14px;font-weight:800;border-radius:999px;padding:7px 14px;background:var(--petroleo);color:#fff;letter-spacing:.03em}
+  .chip.dia-chip{background:var(--ardosia)}
+  .chip.fmt{background:var(--branco);color:var(--texto);border:1.5px solid #c9d2d3}
+  .chip.fmt.video{background:var(--acento-claro);border-color:var(--acento);color:#8a3f1c}
+
+  .phone{position:relative;aspect-ratio:9/16;border-radius:var(--raio);display:flex;flex-direction:column;padding:14px 16px 20px;color:#fff;box-shadow:0 18px 40px -18px rgba(21,48,61,.55)}
+  .phone.card{background:linear-gradient(160deg,#1c3d4c,var(--petroleo) 60%)}
+  .phone.foto{background:linear-gradient(170deg,#4d5c62,#2a363d 70%)}
+  .phone.video{background:linear-gradient(175deg,#2b3a42,#111b20 80%)}
+  .barras{display:flex;gap:4px}
+  .barras i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .barras i.on{background:#fff}
+  .conta{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;font-weight:700}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--acento);display:grid;place-items:center;font-size:13px;font-weight:800;border:2px solid #fff}
+  .conta small{font-weight:400;opacity:.7;font-size:14px}
+  .midia{margin:14px 0 0;border:1.5px dashed rgba(255,255,255,.45);border-radius:14px;padding:12px;text-align:center;font-size:14px;font-weight:600;letter-spacing:.03em;color:rgba(255,255,255,.85);background:rgba(0,0,0,.14)}
+  .phone.video .midia{padding:22px 12px}
+  .midia .play{display:inline-block;width:0;height:0;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-right:8px;vertical-align:-2px}
+  .texto{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 2px;font-size:18px;line-height:1.45;font-weight:600}
+  .phone.video .texto{font-weight:500;font-size:17px}
+  .phone.video .texto .fala-label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#f3c4a6;font-weight:800}
+  .m{color:#f3a77e;background:rgba(201,106,60,.18);border-radius:6px;padding:1px 5px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+  /* stickers */
+  .sticker{align-self:center;width:88%;background:#fff;color:var(--texto);border-radius:16px;padding:12px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+  .sticker .q{font-size:15px;margin-bottom:10px;line-height:1.3}
+  .opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .opcoes span{background:var(--nevoa);border-radius:10px;padding:10px 6px;font-size:15px}
+  .opcoes.quiz span{background:#f1f4f4;border:1.5px solid #d4dcdd}
+  .caixa{background:var(--nevoa);border-radius:10px;padding:12px;color:var(--suave);font-weight:500;font-size:15px}
+  .sticker.share{background:var(--acento);color:#fff}
+  .sticker.follow{background:var(--acento);color:#fff;font-size:17px}
+  .sticker.reply{background:#fff}
+  .sticker.reply b{color:var(--acento)}
+  .slider{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--nevoa),var(--acento));position:relative;margin:8px 10px 4px}
+  .slider::after{content:"😴";position:absolute;right:18%;top:-14px;font-size:24px}
+
+  .meta{margin-top:14px;background:var(--branco);border-radius:16px;padding:16px 18px;border:1px solid #dde3e3}
+  .meta dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
+  .meta dt{font-weight:800;color:var(--petroleo);font-size:14px;text-transform:uppercase;letter-spacing:.05em;padding-top:1px}
+  .tag{display:inline-block;background:var(--acento-claro);color:#8a3f1c;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+  .revisar{margin-top:12px;background:#fff4d6;border:1.5px solid #e2b33c;color:#5c4300;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700}
+  .copiar{margin-top:12px;width:100%;min-height:46px;border:1.5px solid var(--petroleo);background:transparent;color:var(--petroleo);border-radius:12px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  .copiar:active{background:var(--nevoa)}
+
+  .folga-box{background:var(--nevoa);border-radius:16px;padding:22px;text-align:center;color:var(--suave);font-size:17px;max-width:440px;margin:0 auto}
+
+  /* ---------- rodapé ---------- */
+  footer{margin-top:64px}
+  .bloco{background:var(--branco);border-radius:20px;padding:24px 22px;border:1px solid #dde3e3;margin-top:20px}
+  .bloco h3{font-size:22px;color:var(--petroleo);margin-bottom:12px}
+  .bloco p,.bloco li{font-size:17px}
+  .bloco ul{padding-left:0;list-style:none;display:grid;gap:10px}
+  .bloco li{padding-left:32px;position:relative}
+  .bloco li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:6px;border:2px solid var(--petroleo)}
+  .bloco.inbox li::before{content:"→";border:none;color:var(--acento);font-weight:800;top:0}
+  .assinatura{margin-top:14px;background:var(--nevoa);border-radius:12px;padding:12px 14px;font-weight:700}
+  .rodape-final{text-align:center;color:var(--suave);font-size:14px;margin-top:28px}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:821px){
+    .resumo{grid-template-columns:repeat(3,1fr)}
+    .tira.multi{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:28px;padding:4px 4px 22px;scrollbar-width:thin}
+    .tira.multi .story{flex:0 0 330px;scroll-snap-align:start;margin:0}
+    .tira.unico .story{margin:0}
+    .phone .texto{font-size:17px}
+    .rodape-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .rodape-grid .bloco{margin-top:0}
+  }
+  @media (max-width:420px){
+    .mapa{gap:5px}
+    .mapa a{font-size:13px;padding:9px 2px}
+    .mapa a small{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="eyebrow">Programação de Stories · Semana 01</div>
+    <h1>"É só da idade": o homem cansado que acha normal</h1>
+    <div class="resumo">
+      <div><b>Dor-âncora</b><p>Cansaço todo dia, sem disposição, e a explicação de sempre: "é a idade". Homem de 30 a 45 que minimiza.</p></div>
+      <div><b>Resposta (tese)</b><p>Cansaço que não passa tem causa. Antes de culpar a idade ou correr atrás de testosterona, olhar sono, peso e estresse. A saúde do homem não cabe num único órgão.</p></div>
+      <div><b>Objetivo</b><p>Crescer audiência: seguir, interagir e, principalmente, compartilhar (esposa → marido, amigo → amigo).</p></div>
+    </div>
+    <div class="aviso"><strong>Atenção, Dr. Diego:</strong> os textos são MOLDE, não roteiro pra decorar. Refaça com as suas palavras, principalmente onde aparece <span class="m">[...]</span>. Este material só sinaliza pontos sensíveis (🔎). A aprovação final de conformidade CFM é sua.</div>
+    <div class="legenda-uso">
+      <span>📷 Foto</span><span>🔤 Card (fundo + texto)</span><span>🎥 Vídeo (Dr. falando)</span><span><span class="m">[...]</span> = sua vivência real</span><span>🔎 = revisar com o Dr.</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="mapa" id="mapa" aria-label="Mapa da semana"></nav>
+  <div id="semana"></div>
+
+  <footer>
+    <div class="rodape-grid">
+      <div class="bloco inbox">
+        <h3>Inbox: o que fazer com quem respondeu</h3>
+        <ul>
+          <li>Quem votou "isso sou eu", respondeu "sou eu" ou mandou caixinha é contato quente. Responda um por um, em conversa de gente, sem copiar e colar a mesma mensagem.</li>
+          <li>Comece pela pessoa, não pela consulta: "Há quanto tempo tá assim?", "Como tá o sono?". Escute antes de explicar.</li>
+          <li>Esposa ou mãe que escreveu falando dele: agradeça, acolha, e sugira que ela mande o story pra ele. Sem falar do caso dele sem ele.</li>
+          <li>Nada de diagnóstico, conduta ou dose pelo direct. Se a conversa pedir avaliação e a pessoa quiser marcar, aí sim mande o contato: <span class="m">[PREENCHER: WhatsApp ou link da agenda]</span>.</li>
+          <li>Foco desta fase é relacionamento. Ninguém sai do direct sentindo que foi vendido.</li>
+        </ul>
+      </div>
+      <div class="bloco">
+        <h3>Checklist de conformidade (CFM 2.336/2023)</h3>
+        <ul>
+          <li>Nenhuma promessa, garantia ou insinuação de resultado.</li>
+          <li>Sem "cura", "milagre", "o melhor", "o único". Sem urgência artificial.</li>
+          <li>Sem paciente real identificável, sem antes e depois, sem marca, medicamento ou equipamento.</li>
+          <li>Crítica ao hype da testosterona sem transformar a abordagem do Dr. no novo milagre.</li>
+          <li>Caso da semana contado sem nada que identifique o paciente.</li>
+          <li>Stories marcados com 🔎 revisados pelo Dr. antes de subir.</li>
+          <li>Identificação na bio e na legenda de posts:
+            <div class="assinatura">Dr. Diego Oliveira · Urologista · CRM 45888 / RQE 32990</div>
+            <small style="color:var(--suave)">Confirmar CRM e RQE com o Dr. antes de publicar.</small>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape-final">Semana 01 · Dor: cansaço / "é só da idade" · 12 stories · 3 vídeos · Domingo de folga</p>
+  </footer>
+</main>
+
+<script>
+const SEMANA = [
+  { dia:"SEG", nome:"Segunda", tipo:"presenca",
+    nota:"Aquece o tema da semana sem aula. Só uma pergunta.",
+    stories:[
+      { fmt:"foto", midia:"foto de contexto: café no consultório antes de abrir",
+        texto:["Segunda, sete e meia. Primeiro café do dia.","Ó, pergunta rápida: você acordou descansado hoje?"],
+        sticker:{t:"poll", q:"Como você acordou?", a:"Inteiro", b:"Atropelado"},
+        objetivo:"Puxar a dor da semana de leve e medir quantos se reconhecem.", disp:"Enquete", cta:"Interação" }
+    ]},
+  { dia:"TER", nome:"Terça", tipo:"ancora",
+    nota:"Sequência-âncora: 7 stories seguidos no mesmo dia. Interação em quase todos, 1 story de compartilhamento, fecho com seguir.",
+    stories:[
+      { fmt:"card", midia:"card de texto sobre foto de sofá/sala",
+        texto:["Sexta, oito e meia da noite. Ele senta no sofá.","Nove horas já tá dormindo de boca aberta, com o controle na mão.","E jura que é normal: \"é a idade, pô\"."],
+        sticker:{t:"poll", q:"Te lembra alguém?", a:"Isso sou eu", b:"Tenho um em casa"},
+        objetivo:"Identificação imediata. Fala com o homem e com a esposa ao mesmo tempo.", disp:"Enquete (duplo leitor)", cta:"Interação" },
+      { fmt:"card", midia:"card de texto",
+        texto:["Cansaço todo santo dia não é frescura.","E também não é só a idade. Quarenta anos não é data de validade.","Quando o corpo pede arrego todo dia, quase sempre tem um motivo. E dá pra ir atrás dele."],
+        sticker:{t:"box", q:"Desde quando você tá se sentindo assim?"},
+        objetivo:"Validar quem se reconheceu e tirar a culpa da \"idade\".", disp:"Caixinha de perguntas", cta:"Interação" },
+      { fmt:"video", midia:"Dr. Diego falando — vídeo",
+        texto:["Olha, deixa eu te contar o que eu mais vejo no consultório.","O cara chega achando que o problema é testosterona. Aí a gente vai conversar e ele tá dormindo cinco horas, roncando, acordando três vezes de noite.","Isso tem nome: fragmentação do sono. É o sono picotado, que não deixa o corpo recuperar.","E sono picotado bagunça o eixo hormonal, que é a conversa entre o cérebro e os seus hormônios.","[caso da semana: o que você percebeu num paciente, sem nada que identifique ele]"],
+        sticker:{t:"poll", q:"Você ronca?", a:"Não", b:"Dizem que sim"},
+        objetivo:"A virada: o Dr. entra com a tese e dois termos clínicos traduzidos.", disp:"Vídeo + enquete", cta:"Interação", termos:"fragmentação do sono · eixo hormonal" },
+      { fmt:"video", midia:"Dr. Diego falando — vídeo",
+        texto:["Quando um homem chega cansado assim, eu não começo pelo hormônio.","Eu pergunto do sono, do peso, do estresse, da rotina. Meço a circunferência abdominal, porque a barriga costuma contar mais que a balança.","E quando faz sentido pedir exame, olho a testosterona total e a livre, que é a parte que o corpo consegue usar de fato.","[como você conduz essa investigação, nas suas palavras]"],
+        sticker:{t:"reply", q:"Responde <b>\"sou eu\"</b> que eu te conto o que costumo perguntar primeiro."},
+        objetivo:"Mostrar como ele enxerga o homem por inteiro, sem prometer nada.", disp:"Vídeo + resposta por mensagem", cta:"Responde \"sou eu\"", revisar:"Fala de conduta e de exame de testosterona. Confirmar com o Dr. o que ele quer dizer aqui.", termos:"circunferência abdominal · testosterona total × livre" },
+      { fmt:"card", midia:"card de texto, fundo liso",
+        texto:["Tem um homem na sua vida que vive cansado e jura que é da idade?","Marido, pai, irmão. Ou aquele amigo do futebol que cochila no carro antes do jogo.","Manda esse story pra ele. Sem sermão. Só manda."],
+        sticker:{t:"share", q:"✈️ Enviar pra ele"},
+        objetivo:"Story de crescimento: é ele que leva o perfil pra gente nova.", disp:"Compartilhar (nomeia a pessoa)", cta:"Compartilhar" },
+      { fmt:"card", midia:"card mito × verdade",
+        texto:["Mito: \"tá cansado? toma testosterona que resolve.\"","Verdade: em muito homem com sono ruim e cortisol lá em cima, que é o hormônio do estresse, a testosterona cai como consequência.","Repor sem achar a causa é mexer no efeito e deixar a causa lá.","[se quiser: o que você vê em quem chegou já usando por conta própria]"],
+        sticker:{t:"quiz", q:"Testosterona resolve cansaço?", a:"Sempre", b:"Depende da causa"},
+        objetivo:"Desmontar o hype das redes sem virar o novo milagre.", disp:"Quiz", cta:"Interação", revisar:"Tema testosterona e reposição. Revisar a frase da verdade com o Dr.", termos:"cortisol" },
+      { fmt:"video", midia:"Dr. Diego falando — vídeo",
+        texto:["Então ó: se você tá acordando cansado todo dia, não aceita o \"é da idade\" de primeira.","Começa olhando pro seu sono.","[uma coisa prática que você costuma sugerir pro sono]","Me segue aqui, eu sou o Dr. Diego Oliveira, especialista em saúde do adolescente e do homem."],
+        sticker:{t:"follow", q:"+ Seguir @drdiegooliveira"},
+        objetivo:"Fechar a sequência e converter em seguidor.", disp:"Vídeo + figurinha de menção/seguir", cta:"Seguir" }
+    ]},
+  { dia:"QUA", nome:"Quarta", tipo:"presenca",
+    nota:"Repost do resultado da enquete de terça. Sem tema novo.",
+    stories:[
+      { fmt:"foto", midia:"print do resultado da enquete de ontem",
+        texto:["[X]% de vocês votaram \"isso sou eu\" ontem.","Pois é, cara. Tô respondendo o direct aos poucos."],
+        sticker:{t:"box", q:"Manda sua dúvida sobre cansaço"},
+        objetivo:"Mostrar que ele leu e respondeu. Gerar perguntas pra quinta.", disp:"Caixinha", cta:"Interação" }
+    ]},
+  { dia:"QUI", nome:"Quinta", tipo:"presenca",
+    nota:"Uma dúvida da caixinha, anonimizada.",
+    stories:[
+      { fmt:"card", midia:"card com a pergunta da caixinha (sem nome)",
+        texto:["Chegou na caixinha: \"durmo oito horas e acordo moído. Como assim?\"","Oito horas na cama nem sempre são oito horas de sono bom.","Ronco alto com umas paradas na respiração pode ser apneia obstrutiva do sono: a garganta fecha durante a noite e o sono vai sendo interrompido.","Quem dorme do lado costuma perceber antes dele. [sua resposta curta, do seu jeito]"],
+        sticker:{t:"poll", q:"Já te falaram que você para de respirar dormindo?", a:"Já", b:"Nunca"},
+        objetivo:"Responder dúvida real e apresentar a apneia pra quem dorme do lado.", disp:"Enquete", cta:"Interação", termos:"apneia obstrutiva do sono" }
+    ]},
+  { dia:"SEX", nome:"Sexta", tipo:"presenca",
+    nota:"Humor seco, sem aula.",
+    stories:[
+      { fmt:"foto", midia:"foto de contexto: sofá e controle remoto",
+        texto:["Sexta à noite. O plano: \"hoje vou ver um filme\".","A realidade: dormiu na abertura."],
+        sticker:{t:"slider", q:"Quanto isso é você?"},
+        objetivo:"Rir junto. Manter presença leve e lembrar do tema.", disp:"Barra de emoji", cta:"Interação" }
+    ]},
+  { dia:"SÁB", nome:"Sábado", tipo:"presenca",
+    nota:"Indicação de hábito, uma só.",
+    stories:[
+      { fmt:"card", midia:"card de texto",
+        texto:["Uma coisa pro fim de semana.","Tenta deitar e levantar perto do horário de sempre. Dormir até meio-dia no sábado bagunça o relógio e a segunda chega pior.","Parece pouco. Pra muita gente ajuda."],
+        sticker:{t:"reply", q:"Responde <b>\"topo\"</b> se vai testar"},
+        objetivo:"Dar algo prático, sem prometer resultado.", disp:"Resposta por mensagem", cta:"Responde \"topo\"" }
+    ]},
+  { dia:"DOM", nome:"Domingo", tipo:"folga", nota:"Folga. Sem story programado.", stories:[] }
+];
+
+const FMT = {
+  foto:{icon:"📷", nome:"Foto"},
+  card:{icon:"🔤", nome:"Card"},
+  video:{icon:"🎥", nome:"Vídeo"}
+};
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const molde = s => esc(s).replace(/\[([^\]]+)\]/g,'<span class="m">[$1]</span>');
+
+function sticker(st){
+  switch(st.t){
+    case "poll": return `<div class="sticker"><div class="q">${esc(st.q)}</div><div class="opcoes"><span>${esc(st.a)}</span><span>${esc(st.b)}</span></div></div>`;
+    case "quiz": return `<div class="sticker"><div class="q">${esc(st.q)}</div><div class="opcoes quiz"><span>${esc(st.a)}</span><span>${esc(st.b)}</span></div></div>`;
+    case "box": return `<div class="sticker"><div class="q">${esc(st.q)}</div><div class="caixa">Toque pra responder</div></div>`;
+    case "reply": return `<div class="sticker reply">${st.q}</div>`;
+    case "share": return `<div class="sticker share">${esc(st.q)}</div>`;
+    case "follow": return `<div class="sticker follow">${esc(st.q)}</div>`;
+    case "slider": return `<div class="sticker"><div class="q">${esc(st.q)}</div><div class="slider"></div></div>`;
+  }
+  return "";
+}
+
+function textoPuro(s){
+  const linhas = [...s.texto];
+  if(s.sticker){
+    const q = s.sticker.q.replace(/<[^>]+>/g,"");
+    const ops = s.sticker.a ? ` (${s.sticker.a} / ${s.sticker.b})` : "";
+    linhas.push(`Figurinha: ${q}${ops}`);
+  }
+  return linhas.join("\n\n");
+}
+
+let n = 0;
+const lista = [];
+const semana = document.getElementById("semana");
+const mapa = document.getElementById("mapa");
+
+SEMANA.forEach(d => {
+  const id = "dia-" + d.dia.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+  const rot = d.tipo==="ancora" ? `${d.stories.length} stories` : d.tipo==="folga" ? "folga" : "presença";
+  mapa.insertAdjacentHTML("beforeend", `<a href="#${id}" class="${d.tipo}">${d.dia}<small>${rot}</small></a>`);
+
+  const tipoLabel = d.tipo==="ancora" ? "Dia-âncora" : d.tipo==="folga" ? "Folga" : "Presença";
+  let html = `<section class="dia" id="${id}"><div class="dia-cab"><h2>${d.nome}</h2><span class="tipo ${d.tipo}">${tipoLabel}</span><p>${esc(d.nota)}</p></div>`;
+
+  if(!d.stories.length){
+    html += `<div class="folga-box">Sem story. Descanso também é exemplo.</div></section>`;
+    semana.insertAdjacentHTML("beforeend", html);
+    return;
+  }
+
+  html += `<div class="tira ${d.stories.length>1?"multi":"unico"}">`;
+  d.stories.forEach((s,i) => {
+    n++; lista.push(s);
+    const f = FMT[s.fmt];
+    const total = d.stories.length;
+    const barras = Array.from({length:total},(_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");
+    const play = s.fmt==="video" ? '<span class="play"></span>' : "";
+    const fala = s.fmt==="video" ? '<div class="fala-label">Fala (molde)</div>' : "";
+    html += `
+    <article class="story">
+      <div class="chips"><span class="chip">STORY ${n}</span><span class="chip dia-chip">${d.dia}</span><span class="chip fmt ${s.fmt}">${f.icon} ${f.nome}</span></div>
+      <div class="phone ${s.fmt}">
+        <div class="barras">${barras}</div>
+        <div class="conta"><span class="avatar">DO</span>drdiegooliveira <small>· agora</small></div>
+        <div class="midia">${play}[ ${esc(s.midia)} ]</div>
+        <div class="texto">${fala}${s.texto.map(t=>`<p>${molde(t)}</p>`).join("")}</div>
+        ${sticker(s.sticker)}
+      </div>
+      <div class="meta">
+        <dl>
+          <dt>Objetivo</dt><dd>${esc(s.objetivo)}</dd>
+          <dt>Recurso</dt><dd>${esc(s.disp)}</dd>
+          ${s.termos ? `<dt>Termos</dt><dd>${esc(s.termos)}</dd>` : ""}
+          <dt>CTA</dt><dd><span class="tag">${esc(s.cta)}</span></dd>
+        </dl>
+        ${s.revisar ? `<div class="revisar">🔎 REVISAR COM O DR. · ${esc(s.revisar)}</div>` : ""}
+        <button class="copiar" data-i="${lista.length-1}">Copiar texto deste story</button>
+      </div>
+    </article>`;
+  });
+  html += `</div></section>`;
+  semana.insertAdjacentHTML("beforeend", html);
+});
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".copiar");
+  if(!b) return;
+  const txt = textoPuro(lista[+b.dataset.i]);
+  try { await navigator.clipboard.writeText(txt); }
+  catch { const t=document.createElement("textarea"); t.value=txt; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const old = b.textContent; b.textContent = "Copiado ✓"; setTimeout(()=>b.textContent=old, 1600);
+});
+</script>
+</body>
+</html>
